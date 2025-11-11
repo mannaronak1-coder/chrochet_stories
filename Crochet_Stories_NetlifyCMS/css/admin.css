@@ -1,0 +1,11 @@
+
+/* custom Netlify CMS styling to match site pastel theme */
+body { font-family: 'Poppins', sans-serif; background: #fffaf8; color:#333; }
+.cms-root { background: transparent; }
+header, .app, .nc--app { background: transparent; }
+.nc-sidebar { background: #fff; border-right: 1px solid rgba(0,0,0,0.06); }
+.nc-main { background: transparent; }
+.nc-btn { background:#d47b89; color:white; border-radius:6px; }
+.nc-btn:hover { background:#c06a7a; }
+.preview-pane { background: #fff; border-radius:10px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.nc-entryList { background: transparent; }

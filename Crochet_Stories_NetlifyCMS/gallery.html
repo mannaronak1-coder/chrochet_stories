@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crochet Stories - Gallery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1 id="site-title">Crochet Stories</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main class="container">
+  <h2>Our Crochet Collection</h2>
+  <div id="gallery" class="gallery-grid"></div>
+</main>
+<footer>
+  &copy; <span id="footer-year">2025</span> Crochet Stories. All rights reserved.
+</footer>
+
+<script>
+async function loadProducts() {
+  try {
+    const res = await fetch('/data/products.json');
+    if (!res.ok) {
+      document.getElementById('gallery').innerHTML = '<p>Unable to load products.</p>';
+      return;
+    }
+    const products = await res.json();
+    const grid = document.getElementById('gallery');
+    grid.innerHTML = '';
+    products.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p class="price">${p.price}</p>
+        <p class="desc">${p.desc || ''}</p>
+      `;
+      grid.appendChild(card);
+    });
+  } catch (e) {
+    document.getElementById('gallery').innerHTML = '<p>Error loading products.</p>';
+  }
+}
+loadProducts();
+</script>
+</body>
+</html>

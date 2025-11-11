@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crochet Stories - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1 id="site-title">Crochet Stories</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main id="home-main" class="container">
+  <h2 id="home-heading">Welcome to Crochet Stories</h2>
+  <p id="home-intro">Discover the art of handmade crochet — crafted with love, creativity, and patience.</p>
+  <img id="home-banner" src="https://via.placeholder.com/1000x400?text=Crochet+Banner" alt="Banner" style="width:100%;border-radius:10px;">
+</main>
+<footer>
+  &copy; <span id="footer-year">2025</span> Crochet Stories. All rights reserved.
+</footer>
+
+<script>
+// Load editable home content from data/home.json (managed by Netlify CMS)
+fetch('/data/home.json').then(r => {
+  if (!r.ok) return;
+  return r.json();
+}).then(data => {
+  if (!data) return;
+  if (data.site_title) document.getElementById('site-title').textContent = data.site_title;
+  if (data.heading) document.getElementById('home-heading').textContent = data.heading;
+  if (data.intro) document.getElementById('home-intro').textContent = data.intro;
+  if (data.banner) document.getElementById('home-banner').src = data.banner;
+  if (data.year) document.getElementById('footer-year').textContent = data.year;
+}).catch(()=>{/* silent */});
+</script>
+</body>
+</html>

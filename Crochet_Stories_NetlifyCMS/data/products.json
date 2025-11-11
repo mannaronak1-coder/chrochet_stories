@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Crochet Bunny",
+    "price": "₹450",
+    "image": "/images/sample1.svg",
+    "desc": "Handmade crochet bunny doll."
+  },
+  {
+    "name": "Floral Coaster Set",
+    "price": "₹250",
+    "image": "/images/sample2.svg",
+    "desc": "Set of 4 floral crochet coasters."
+  },
+  {
+    "name": "Mini Crochet Bag",
+    "price": "₹600",
+    "image": "/images/sample3.svg",
+    "desc": "Small crochet bag with strap."
+  }
+]
